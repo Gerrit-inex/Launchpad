@@ -12,7 +12,10 @@ export default async function PrivacyPage() {
     return (
       <div className="mx-auto max-w-2xl space-y-4 text-slate-300">
         <h1 className="text-2xl font-bold text-white">Privacy Policy</h1>
-        <p className="text-sm text-slate-500">Controller: [NAME], [ADDRESS], [EMAIL]</p>
+        <p className="text-sm text-slate-500">
+          Controller: GHDT GmbH, Am Lindenbaum 9, 53639 Königswinter, Germany,
+          g.alfter@inexterior-design.de
+        </p>
         <h2 className="text-lg font-semibold text-white">Hosting</h2>
         <p>
           This site is hosted by Hetzner Online GmbH (Germany). Server logs (IP address,
@@ -40,7 +43,8 @@ export default async function PrivacyPage() {
         <h2 className="text-lg font-semibold text-white">Your rights</h2>
         <p>
           You have the right to access, rectification, erasure, restriction and data
-          portability, and to lodge a complaint with a supervisory authority. Contact: [EMAIL].
+          portability, and to lodge a complaint with a supervisory authority. Contact:
+          g.alfter@inexterior-design.de.
         </p>
       </div>
     );
@@ -50,7 +54,8 @@ export default async function PrivacyPage() {
     <div className="mx-auto max-w-2xl space-y-4 text-slate-300">
       <h1 className="text-2xl font-bold text-white">Datenschutzerklärung</h1>
       <p className="text-sm text-slate-500">
-        Verantwortlicher: [NAME], [ADRESSE], [E-MAIL]
+        Verantwortlicher: GHDT GmbH, Am Lindenbaum 9, 53639 Königswinter,
+        g.alfter@inexterior-design.de
       </p>
       <h2 className="text-lg font-semibold text-white">Hosting</h2>
       <p>
@@ -81,7 +86,7 @@ export default async function PrivacyPage() {
       <p>
         Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung
         und Datenübertragbarkeit sowie ein Beschwerderecht bei einer Aufsichtsbehörde.
-        Kontakt: [E-MAIL].
+        Kontakt: g.alfter@inexterior-design.de.
       </p>
     </div>
   );

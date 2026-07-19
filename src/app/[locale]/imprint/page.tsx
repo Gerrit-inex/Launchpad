@@ -14,17 +14,20 @@ export default async function ImprintPage() {
         {de ? "Angaben gemäß § 5 DDG" : "Information pursuant to Sect. 5 German DDG"}
       </p>
       <p>
-        [VOR- UND NACHNAME]
+        GHDT GmbH
         <br />
-        [STRASSE UND HAUSNUMMER]
+        Am Lindenbaum 9
         <br />
-        [PLZ UND ORT]
+        53639 Königswinter
         <br />
         Deutschland
       </p>
       <p>
-        {de ? "Kontakt" : "Contact"}: [E-MAIL-ADRESSE]
+        {de ? "Vertreten durch: " : "Represented by: "}[GESCHÄFTSFÜHRER]
+        <br />
+        {de ? "Registergericht: " : "Register court: "}[AMTSGERICHT], HRB [NUMMER]
       </p>
+      <p>{de ? "Kontakt" : "Contact"}: g.alfter@inexterior-design.de</p>
       <p className="text-sm text-slate-500">
         {de
           ? "Verantwortlich für den Inhalt: siehe oben. Datenquellen: Launch Library 2 (The Space Devs), Spaceflight News API, CelesTrak. Alle Angaben ohne Gewähr."
