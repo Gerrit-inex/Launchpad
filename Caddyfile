@@ -9,3 +9,9 @@
 www.{$DOMAIN} {
 	redir https://{$DOMAIN}{uri} permanent
 }
+
+# Umami-Dashboard (Besucher-Statistik)
+stats.{$DOMAIN} {
+	reverse_proxy umami:3000
+	encode gzip
+}

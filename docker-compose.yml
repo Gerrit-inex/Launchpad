@@ -9,6 +9,7 @@ services:
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
       - DOMAIN=${DOMAIN:-}
       - SITE_URL=${SITE_URL:-}
+      - UMAMI_WEBSITE_ID=${UMAMI_WEBSITE_ID:-}
     volumes:
       - launchpad-data:/app/data
     restart: unless-stopped
@@ -28,7 +29,29 @@ services:
     depends_on:
       - launchpad
 
+  # Besucher-Statistik (datenschutzfreundlich, ohne Cookies) — stats.${DOMAIN}
+  umami:
+    image: ghcr.io/umami-software/umami:postgresql-latest
+    environment:
+      - DATABASE_URL=postgresql://umami:${UMAMI_DB_PASSWORD:-}@umami-db:5432/umami
+      - DATABASE_TYPE=postgresql
+      - APP_SECRET=${UMAMI_APP_SECRET:-}
+    depends_on:
+      - umami-db
+    restart: unless-stopped
+
+  umami-db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=umami
+      - POSTGRES_USER=umami
+      - POSTGRES_PASSWORD=${UMAMI_DB_PASSWORD:-}
+    volumes:
+      - umami-db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
 volumes:
   launchpad-data:
   caddy-data:
   caddy-config:
+  umami-db-data:

@@ -35,9 +35,21 @@ export default async function LocaleLayout({
   const t = await getTranslations("app");
   const lastSync = lastSuccessfulSync();
 
+  // Umami-Besucherstatistik: cookielos & DSGVO-freundlich; lädt nur,
+  // wenn UMAMI_WEBSITE_ID gesetzt ist (Produktion) — lokal kein Tracking
+  const umamiId = process.env.UMAMI_WEBSITE_ID;
+  const umamiHost = process.env.DOMAIN ? `stats.${process.env.DOMAIN}` : null;
+
   return (
     <html lang={locale}>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
+        {umamiId && umamiHost && (
+          <script
+            defer
+            src={`https://${umamiHost}/script.js`}
+            data-website-id={umamiId}
+          />
+        )}
         <NextIntlClientProvider>
           <Header tz={tz} />
           <main className="mx-auto min-h-[75vh] w-full max-w-6xl px-4 py-8">{children}</main>
