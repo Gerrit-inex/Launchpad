@@ -21,6 +21,11 @@ if [ -n "$(git status --porcelain)" ]; then
   git status --short | head -10
 fi
 
+echo "==> 2b/6 Stand zu GitHub sichern"
+if git remote get-url origin >/dev/null 2>&1; then
+  git push origin master 2>&1 | tail -1 || echo "    WARNUNG: git push fehlgeschlagen — Deployment läuft trotzdem weiter."
+fi
+
 echo "==> 3/6 Paket bauen & hochladen"
 tar --exclude=node_modules --exclude=.next --exclude=./data --exclude=.git \
     --exclude=.env --exclude=.claude --exclude='IP Adresse.txt' \
