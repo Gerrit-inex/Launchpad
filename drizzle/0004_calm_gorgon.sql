@@ -1,0 +1,22 @@
+CREATE TABLE `space_objects` (
+	`slug` text PRIMARY KEY NOT NULL,
+	`name` text NOT NULL,
+	`type` text NOT NULL,
+	`norad_id` integer,
+	`cospar` text,
+	`launch_date` text,
+	`agency_name` text,
+	`status` text,
+	`orbit_de` text,
+	`orbit_en` text,
+	`description_de` text,
+	`description_en` text,
+	`wiki_de` text,
+	`wiki_en` text,
+	`inclination` real,
+	`period_minutes` real,
+	`apogee_km` real,
+	`perigee_km` real,
+	`orbit_epoch` text,
+	`orbit_updated_at` text
+);

@@ -1,0 +1,24 @@
+ALTER TABLE `agencies` ADD `founding_year` integer;--> statement-breakpoint
+ALTER TABLE `agencies` ADD `administrator` text;--> statement-breakpoint
+ALTER TABLE `agencies` ADD `launchers_text` text;--> statement-breakpoint
+ALTER TABLE `agencies` ADD `spacecraft_text` text;--> statement-breakpoint
+ALTER TABLE `agencies` ADD `total_launch_count` integer;--> statement-breakpoint
+ALTER TABLE `agencies` ADD `successful_launches` integer;--> statement-breakpoint
+ALTER TABLE `agencies` ADD `failed_launches` integer;--> statement-breakpoint
+ALTER TABLE `agencies` ADD `pending_launches` integer;--> statement-breakpoint
+ALTER TABLE `agencies` ADD `consecutive_successful_launches` integer;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `geo_capacity` real;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `sso_capacity` real;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `pending_launches` integer;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `consecutive_successful_launches` integer;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `attempted_landings` integer;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `successful_landings` integer;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `failed_landings` integer;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `active` integer;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `reusable` integer;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `min_stage` integer;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `max_stage` integer;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `launch_mass` real;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `to_thrust` real;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `launch_cost` real;--> statement-breakpoint
+ALTER TABLE `rocket_configs` ADD `fastest_turnaround` text;

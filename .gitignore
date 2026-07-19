@@ -36,6 +36,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# SQLite-Datenbank
+/data/
+
+# private Notizen
+IP Adresse.txt
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

@@ -1,0 +1,1 @@
+ALTER TABLE `launches` ADD `net_precision` text;

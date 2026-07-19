@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Launchpad
 
-## Getting Started
+Webanwendung für Raumfahrt-Fans: alle Raketenstarts der Vergangenheit und Zukunft,
+Startkalender, Nutzlast-/Crew-Infos und ein Medien-Reiter (Livestreams, YouTube, News)
+je Start, Rakete und Mission. Zweisprachig (DE/EN), mit frei wählbarer Zeitzone.
 
-First, run the development server:
+## Datenquellen (dieselben wie rocketlaunch.org)
+
+| Quelle | Zweck | Limit |
+|---|---|---|
+| [Launch Library 2](https://thespacedevs.com/llapi) (The Space Devs) | Starts, Raketen, Missionen, Astronauten, Livestream-Links | 15 Requests/Std (free) |
+| [Spaceflight News API](https://api.spaceflightnewsapi.net/v4/docs/) | News-Artikel, per Launch-ID verknüpft | frei |
+| YouTube Data API v3 | Videos im Medien-Reiter | 10.000 Einheiten/Tag (Key nötig) |
+
+Die App fragt die APIs **nie pro Seitenaufruf** ab. Ein Sync-Worker (node-cron im
+Next.js-Prozess, Minute 5 jeder Stunde) schreibt in eine lokale SQLite-Datenbank
+(`data/raumfahrt.db`); alle Seiten lesen nur aus der DB. Das LL2-Budget ist auf
+12 Requests/Std begrenzt (Sicherheitspuffer).
+
+## Einrichtung
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run backfill   # Erstbefüllung: Starts, Astronauten, News (einmalig)
+npm run dev        # http://localhost:3000 — Sync läuft automatisch stündlich
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Optional: YouTube-Key in `.env` eintragen (`YOUTUBE_API_KEY=...`), dann erscheinen
+YouTube-Videos in den Medien-Reitern.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Historie:** Die volle Start-Historie (~8.000 Starts seit 1957) liegt nur auf der
+limitierten Produktions-API. Der stündliche Sync lädt sie automatisch schrittweise
+nach (~600 Starts/Stunde, neueste zuerst) — nach ca. 13 Betriebsstunden ist sie
+vollständig. Fortschritt: Tabelle `sync_log`, Quelle `ll2_history`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Sync-Strategie
 
-## Learn More
+- **Stündlich (Delta):** `last_updated__gte` — nur geänderte/neue Starts
+  (Verschiebungen, Statuswechsel, neue Livestream-Links). 1–2 Requests.
+- **Alle 6 Std:** komplette Auffrischung der nächsten 100 Starts (Sicherheitsnetz).
+- **Stündlich:** neue News-Artikel (SNAPI, Cursor auf `published_at`).
+- **YouTube:** nur anstehende Starts + deren Raketen, 12h-Cache je Entität,
+  hartes Tagesbudget 9.000 Einheiten. Detailseiten frischen ihren Cache bei
+  Bedarf selbst auf.
+- **Historie:** Trickle-Backfill mit dem Restbudget (s.o.).
 
-To learn more about Next.js, take a look at the following resources:
+Manueller Lauf: `npm run sync`. Jeder Schritt wird in `sync_log` protokolliert;
+der Zeitpunkt des letzten erfolgreichen Syncs steht im Footer der App.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Nützliche Befehle
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Befehl | Zweck |
+|---|---|
+| `npm run dev` | Entwicklung (inkl. stündlichem Sync) |
+| `npm run build && npm start` | Produktion |
+| `npm run sync` | Sync sofort ausführen |
+| `npm run backfill` | Erstbefüllung / Fortsetzung nach Abbruch |
+| `npm run db:generate` | Migration nach Schema-Änderung erzeugen |
+| `npm run db:studio` | Drizzle Studio (DB-Browser) |
 
-## Deploy on Vercel
+Migrationen werden beim Start automatisch angewendet (`src/db/index.ts`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Später auf einen Server umziehen
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+docker compose up -d --build
+```
+
+Die Datenbank liegt im Volume `raumfahrt-data`. Bestehende lokale Daten übernehmen:
+`data/raumfahrt.db` in das Volume kopieren.
+
+## Technik
+
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · SQLite (better-sqlite3) ·
+Drizzle ORM · next-intl (DE/EN) · node-cron · date-fns-tz
+
+- `src/sync/` — Sync-Worker (Delta, Upcoming, Historie, News, YouTube)
+- `src/lib/` — API-Clients (mit Rate-Limiter), Zeit-/Medien-Helfer
+- `src/app/[locale]/` — Seiten (Start, Kalender, Starts, Raketen, Missionen, Astronauten)
+- Zeitzone: Cookie `tz`, Standard = Browser-Zeitzone, überall umschaltbar

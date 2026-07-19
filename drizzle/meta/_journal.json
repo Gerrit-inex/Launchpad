@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1783878447023,
+      "tag": "0000_familiar_jackpot",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1783886638489,
+      "tag": "0001_parched_slayback",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1783947710296,
+      "tag": "0002_rare_beyonder",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1784048495228,
+      "tag": "0003_clear_ken_ellis",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1784049521620,
+      "tag": "0004_calm_gorgon",
+      "breakpoints": true
+    }
+  ]
+}
