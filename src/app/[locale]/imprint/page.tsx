@@ -1,0 +1,35 @@
+import { getLocale } from "next-intl/server";
+
+export const dynamic = "force-dynamic";
+export const metadata = { robots: { index: false } };
+
+// ⚠️ Platzhalter [IN ECKIGEN KLAMMERN] vor Veröffentlichung ausfüllen!
+export default async function ImprintPage() {
+  const locale = await getLocale();
+  const de = locale === "de";
+  return (
+    <div className="prose-invert mx-auto max-w-2xl space-y-4 text-slate-300">
+      <h1 className="text-2xl font-bold text-white">{de ? "Impressum" : "Legal Notice"}</h1>
+      <p className="text-sm text-slate-500">
+        {de ? "Angaben gemäß § 5 DDG" : "Information pursuant to Sect. 5 German DDG"}
+      </p>
+      <p>
+        [VOR- UND NACHNAME]
+        <br />
+        [STRASSE UND HAUSNUMMER]
+        <br />
+        [PLZ UND ORT]
+        <br />
+        Deutschland
+      </p>
+      <p>
+        {de ? "Kontakt" : "Contact"}: [E-MAIL-ADRESSE]
+      </p>
+      <p className="text-sm text-slate-500">
+        {de
+          ? "Verantwortlich für den Inhalt: siehe oben. Datenquellen: Launch Library 2 (The Space Devs), Spaceflight News API, CelesTrak. Alle Angaben ohne Gewähr."
+          : "Responsible for content: see above. Data sources: Launch Library 2 (The Space Devs), Spaceflight News API, CelesTrak. All information without guarantee."}
+      </p>
+    </div>
+  );
+}

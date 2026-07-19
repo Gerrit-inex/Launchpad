@@ -15,6 +15,17 @@ export function startScheduler(): void {
     runHourlySync().catch((err) => console.error("[sync] Lauf fehlgeschlagen", err));
   });
 
+  // E-Mail-Benachrichtigungen alle 10 Minuten (Erinnerungen + Verschiebungen)
+  cron.schedule("*/10 * * * *", async () => {
+    try {
+      const { runNotifications } = await import("./notify");
+      const { loggedRun } = await import("./state");
+      await loggedRun("notify", runNotifications);
+    } catch (err) {
+      console.error("[notify] Lauf fehlgeschlagen", err);
+    }
+  });
+
   // Beim Serverstart einmal sofort synchronisieren, wenn der letzte Lauf >1h her ist
   setTimeout(() => {
     try {

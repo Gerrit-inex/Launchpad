@@ -10,6 +10,7 @@ import {
   launchCrew,
   launchMedia,
   launches,
+  netChanges,
   pads,
   rocketConfigs,
 } from "@/db/schema";
@@ -239,13 +240,24 @@ function replaceCrew(launchId: string, l: Any): void {
 // veraltete lldev-Backfill nach einem frischen Prod-Sync läuft).
 export function upsertLaunch(l: Any): void {
   if (!l?.id) return;
-  if (l.last_updated) {
-    const existing = db
-      .select({ lastUpdated: launches.lastUpdated })
-      .from(launches)
-      .where(eq(launches.id, l.id))
-      .get();
-    if (existing?.lastUpdated && existing.lastUpdated > l.last_updated) return;
+  const existing = db
+    .select({ lastUpdated: launches.lastUpdated, net: launches.net })
+    .from(launches)
+    .where(eq(launches.id, l.id))
+    .get();
+  if (l.last_updated && existing?.lastUpdated && existing.lastUpdated > l.last_updated) {
+    return;
+  }
+  // Terminverschiebung protokollieren (für Historie + E-Mail-Alarme)
+  if (existing && l.net && existing.net && existing.net !== l.net) {
+    db.insert(netChanges)
+      .values({
+        launchId: l.id,
+        oldNet: existing.net,
+        newNet: l.net,
+        detectedAt: new Date().toISOString(),
+      })
+      .run();
   }
   const providerId = upsertAgency(l.launch_service_provider);
   const rocketConfigId = upsertRocketConfig(l.rocket?.configuration);

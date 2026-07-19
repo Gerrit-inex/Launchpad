@@ -16,6 +16,7 @@ export default async function Header({ tz }: { tz: string }) {
     { href: "/analysis", label: t("analysis") },
     { href: "/objects", label: t("objects") },
     { href: "/astronauts", label: t("astronauts") },
+    { href: "/alerts", label: "🔔" },
     { href: "/admin", label: "⚙️" },
   ];
 

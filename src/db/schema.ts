@@ -267,6 +267,50 @@ export const spaceObjects = sqliteTable("space_objects", {
   orbitUpdatedAt: text("orbit_updated_at"),
 });
 
+// Terminverschiebungen: jede erkannte net-Änderung eines Starts
+// (Basis für die Verschiebungs-Historie und E-Mail-Alarme)
+export const netChanges = sqliteTable(
+  "net_changes",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    launchId: text("launch_id").notNull(),
+    oldNet: text("old_net"),
+    newNet: text("new_net"),
+    detectedAt: text("detected_at").notNull(),
+  },
+  (t) => [index("net_changes_launch_idx").on(t.launchId)],
+);
+
+// E-Mail-Abonnenten (Double-Opt-in; prefs als JSON:
+// {providers: number[]|null, crewedOnly, remind24h, remind1h, delayAlerts})
+export const subscribers = sqliteTable(
+  "subscribers",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    email: text("email").notNull(),
+    token: text("token").notNull(),
+    locale: text("locale").notNull().default("de"),
+    timezone: text("timezone").notNull().default("Europe/Berlin"),
+    prefs: text("prefs").notNull().default("{}"),
+    confirmedAt: text("confirmed_at"),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [uniqueIndex("subscribers_email").on(t.email), uniqueIndex("subscribers_token").on(t.token)],
+);
+
+// Dedup versendeter Benachrichtigungen (nie doppelt mailen)
+export const sentNotifications = sqliteTable(
+  "sent_notifications",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    subscriberId: integer("subscriber_id").notNull(),
+    launchId: text("launch_id").notNull(),
+    type: text("type").notNull(), // 'remind24' | 'remind1' | 'delay:<neue net>'
+    sentAt: text("sent_at").notNull(),
+  },
+  (t) => [uniqueIndex("sent_unique").on(t.subscriberId, t.launchId, t.type)],
+);
+
 // Sync-Cursor & Zähler (z.B. letzter LL2-Sync, YouTube-Tagesbudget)
 export const syncState = sqliteTable("sync_state", {
   key: text("key").primaryKey(),

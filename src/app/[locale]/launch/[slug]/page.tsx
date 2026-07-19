@@ -3,7 +3,15 @@ import { eq, or } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { db } from "@/db";
-import { astronauts, launchCrew, launches, pads, rocketConfigs } from "@/db/schema";
+import {
+  astronauts,
+  launchCrew,
+  launches,
+  netChanges,
+  pads,
+  rocketConfigs,
+} from "@/db/schema";
+import { asc } from "drizzle-orm";
 import { getUserTimeZone } from "@/lib/tz";
 import { fmtMonthYear, fmtWeekdayDateTime, isVaguePrecision } from "@/lib/time";
 import { getLaunchMediaBundle } from "@/lib/media";
@@ -86,6 +94,13 @@ export default async function LaunchPage({
     .from(launchCrew)
     .innerJoin(astronauts, eq(astronauts.id, launchCrew.astronautId))
     .where(eq(launchCrew.launchId, launch.id))
+    .all();
+
+  const reschedules = db
+    .select()
+    .from(netChanges)
+    .where(eq(netChanges.launchId, launch.id))
+    .orderBy(asc(netChanges.id))
     .all();
 
   // YouTube-Cache für diesen Start/diese Rakete bei Bedarf auffrischen
@@ -176,6 +191,24 @@ export default async function LaunchPage({
           />
         )}
       </div>
+      {reschedules.length > 0 && (
+        <div className="max-w-3xl rounded-lg border border-slate-800 bg-slate-900/60 p-4">
+          <h3 className="text-sm font-semibold text-white">
+            🔀 {t("reschedules", { count: reschedules.length })}
+          </h3>
+          <ol className="mt-2 space-y-1 text-sm text-slate-300">
+            {reschedules.map((c) => (
+              <li key={c.id}>
+                <span className="text-slate-500 line-through">
+                  {c.oldNet ? fmtWeekdayDateTime(c.oldNet, tz, locale) : "—"}
+                </span>
+                {" → "}
+                <span>{c.newNet ? fmtWeekdayDateTime(c.newNet, tz, locale) : "—"}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
     </div>
   );
 

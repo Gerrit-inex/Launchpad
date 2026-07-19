@@ -9,6 +9,7 @@ import { lastSuccessfulSync } from "@/sync/run";
 import { siteUrl } from "@/lib/site";
 import { fmtDateTime } from "@/lib/time";
 import Header from "@/components/Header";
+import { Link } from "@/i18n/navigation";
 import "../globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -54,6 +55,17 @@ export default async function LocaleLayout({
           <Header tz={tz} />
           <main className="mx-auto min-h-[75vh] w-full max-w-6xl px-4 py-8">{children}</main>
           <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+            <p className="mb-1 space-x-3">
+              <Link href="/alerts" className="hover:text-slate-300">
+                🔔 {t("footerAlerts")}
+              </Link>
+              <Link href="/imprint" className="hover:text-slate-300">
+                {t("footerImprint")}
+              </Link>
+              <Link href="/privacy" className="hover:text-slate-300">
+                {t("footerPrivacy")}
+              </Link>
+            </p>
             <p>{t("dataSources")}</p>
             <p className="mt-1">
               {t("lastUpdated", {

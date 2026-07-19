@@ -4,7 +4,10 @@
     "tagline": "Alle Raketenstarts. Immer aktuell.",
     "dataSources": "Daten: Launch Library 2 (The Space Devs) · News: Spaceflight News API",
     "lastUpdated": "Daten aktualisiert: {time}",
-    "never": "noch nie"
+    "never": "noch nie",
+    "footerAlerts": "Kalender & Alerts",
+    "footerImprint": "Impressum",
+    "footerPrivacy": "Datenschutz"
   },
   "meta": {
     "home": "Alle Raketenstarts live: Startkalender, Countdowns, Livestreams, News und Videos zu SpaceX, NASA, ESA & Co. — immer aktuell, in deiner Zeitzone.",
@@ -93,6 +96,7 @@
     "noCrew": "Für diesen Start ist keine Crew eingetragen.",
     "role": "Rolle",
     "toMission": "Zur Nutzlast-Seite",
+    "reschedules": "Terminverlauf ({count} Verschiebungen)",
     "notFound": "Start nicht gefunden."
   },
   "media": {
@@ -285,6 +289,45 @@
     "notFound": "Objekt nicht gefunden.",
     "metaList": "Berühmte Raumfahrt-Objekte: Hubble, James Webb, ISS, Voyager & Co. — Steckbriefe, tagesaktuelle Bahndaten, Videos und News.",
     "metaOne": "{name}: Steckbrief, Bahndaten, Videos und News."
+  },
+  "alerts": {
+    "title": "Kalender-Abo & Benachrichtigungen",
+    "subtitle": "Hol dir alle Starts in deinen Kalender — und lass dich per E-Mail erinnern, auch bei Verschiebungen.",
+    "crewedOnly": "Nur bemannte Starts",
+    "ics": {
+      "title": "Kalender abonnieren",
+      "desc": "Wähle deine Filter — der Kalender aktualisiert sich automatisch in Google Kalender, Apple Kalender und Outlook. Verschiebt sich ein Start, wandert der Termin von selbst.",
+      "providers": "Anbieter (leer = alle)",
+      "rockets": "Raketen (leer = alle)",
+      "urlLabel": "Deine Abo-Adresse",
+      "copy": "Kopieren",
+      "copied": "Kopiert ✓",
+      "openWebcal": "Direkt abonnieren (webcal)",
+      "hint": "Google Kalender: Einstellungen → Kalender hinzufügen → Per URL. Apple/Outlook: Link kopieren und als Kalender-Abo hinzufügen — oder „Direkt abonnieren“ klicken."
+    },
+    "mail": {
+      "title": "E-Mail-Benachrichtigungen",
+      "desc": "Erinnerungen vor dem Start und Alarm bei Verschiebungen — in deiner Zeitzone, jederzeit abbestellbar.",
+      "email": "E-Mail-Adresse",
+      "providers": "Nur diese Anbieter (leer = alle)",
+      "providersHint": "Tipp: Nichts ankreuzen = alle Starts weltweit.",
+      "remind24h": "Erinnerung 24 Stunden vor dem Start",
+      "remind1h": "Erinnerung 1 Stunde vor dem Start (mit Livestream-Link)",
+      "delayAlerts": "Alarm bei Verschiebungen",
+      "crewedOnly": "Nur bemannte Starts",
+      "submit": "Anmelden",
+      "privacy": "Double-Opt-in: Du bekommst zuerst eine Bestätigungs-Mail. Deine Adresse wird ausschließlich für diese Benachrichtigungen genutzt und nie weitergegeben. Abmelde-Link in jeder Mail."
+    },
+    "status": {
+      "sent": "Fast geschafft! Wir haben dir eine Bestätigungs-Mail geschickt — bitte klicke den Link darin an (ggf. Spam-Ordner prüfen).",
+      "updated": "Deine Einstellungen wurden aktualisiert.",
+      "confirmed": "Bestätigt! Du bekommst ab jetzt Benachrichtigungen zu deinen Starts. 🚀",
+      "unsubscribed": "Du wurdest abgemeldet. Schade — du kannst jederzeit zurückkommen.",
+      "invalid": "Das sieht nicht nach einer gültigen E-Mail-Adresse aus.",
+      "error": "Versand fehlgeschlagen — bitte versuche es später noch einmal.",
+      "unavailable": "Der E-Mail-Versand ist noch nicht konfiguriert. Das Kalender-Abo oben funktioniert bereits!",
+      "badtoken": "Dieser Bestätigungslink ist ungültig oder abgelaufen."
+    }
   },
   "common": {
     "back": "← Zurück",

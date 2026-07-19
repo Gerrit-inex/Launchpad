@@ -10,6 +10,8 @@ services:
       - DOMAIN=${DOMAIN:-}
       - SITE_URL=${SITE_URL:-}
       - UMAMI_WEBSITE_ID=${UMAMI_WEBSITE_ID:-}
+      - BREVO_API_KEY=${BREVO_API_KEY:-}
+      - MAIL_FROM=${MAIL_FROM:-}
     volumes:
       - launchpad-data:/app/data
     restart: unless-stopped

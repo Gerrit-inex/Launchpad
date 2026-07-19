@@ -4,7 +4,10 @@
     "tagline": "Every rocket launch. Always up to date.",
     "dataSources": "Data: Launch Library 2 (The Space Devs) · News: Spaceflight News API",
     "lastUpdated": "Data updated: {time}",
-    "never": "never"
+    "never": "never",
+    "footerAlerts": "Calendar & alerts",
+    "footerImprint": "Legal notice",
+    "footerPrivacy": "Privacy"
   },
   "meta": {
     "home": "Every rocket launch, live: launch calendar, countdowns, livestreams, news and videos for SpaceX, NASA, ESA & more — always up to date, in your time zone.",
@@ -93,6 +96,7 @@
     "noCrew": "No crew is assigned to this launch.",
     "role": "Role",
     "toMission": "Go to payload page",
+    "reschedules": "Schedule history ({count} changes)",
     "notFound": "Launch not found."
   },
   "media": {
@@ -285,6 +289,45 @@
     "notFound": "Object not found.",
     "metaList": "Famous space objects: Hubble, James Webb, ISS, Voyager & more — profiles, daily orbital data, videos and news.",
     "metaOne": "{name}: profile, orbital data, videos and news."
+  },
+  "alerts": {
+    "title": "Calendar feed & notifications",
+    "subtitle": "Get every launch into your calendar — and email reminders, including reschedule alerts.",
+    "crewedOnly": "Crewed launches only",
+    "ics": {
+      "title": "Subscribe to the calendar",
+      "desc": "Pick your filters — the calendar updates automatically in Google Calendar, Apple Calendar and Outlook. If a launch slips, the event moves by itself.",
+      "providers": "Providers (empty = all)",
+      "rockets": "Rockets (empty = all)",
+      "urlLabel": "Your feed URL",
+      "copy": "Copy",
+      "copied": "Copied ✓",
+      "openWebcal": "Subscribe directly (webcal)",
+      "hint": "Google Calendar: Settings → Add calendar → From URL. Apple/Outlook: copy the link and add it as a calendar subscription — or click “Subscribe directly”."
+    },
+    "mail": {
+      "title": "Email notifications",
+      "desc": "Reminders before launch and alerts on reschedules — in your time zone, unsubscribe anytime.",
+      "email": "Email address",
+      "providers": "Only these providers (empty = all)",
+      "providersHint": "Tip: check nothing to get every launch worldwide.",
+      "remind24h": "Reminder 24 hours before launch",
+      "remind1h": "Reminder 1 hour before launch (with livestream link)",
+      "delayAlerts": "Alert on reschedules",
+      "crewedOnly": "Crewed launches only",
+      "submit": "Subscribe",
+      "privacy": "Double opt-in: you'll receive a confirmation email first. Your address is used exclusively for these notifications and never shared. Unsubscribe link in every email."
+    },
+    "status": {
+      "sent": "Almost there! We sent you a confirmation email — please click the link inside (check spam if needed).",
+      "updated": "Your preferences have been updated.",
+      "confirmed": "Confirmed! You'll now receive notifications for your launches. 🚀",
+      "unsubscribed": "You have been unsubscribed. You're welcome back anytime.",
+      "invalid": "That doesn't look like a valid email address.",
+      "error": "Sending failed — please try again later.",
+      "unavailable": "Email sending is not configured yet. The calendar feed above already works!",
+      "badtoken": "This confirmation link is invalid or expired."
+    }
   },
   "common": {
     "back": "← Back",
