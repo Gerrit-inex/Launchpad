@@ -14,7 +14,7 @@ export default async function PrivacyPage() {
         <h1 className="text-2xl font-bold text-white">Privacy Policy</h1>
         <p className="text-sm text-slate-500">
           Controller: GHDT GmbH, Am Lindenbaum 9, 53639 Königswinter, Germany,
-          g.alfter@inexterior-design.de
+          support@hotty-bbq.com
         </p>
         <h2 className="text-lg font-semibold text-white">Hosting</h2>
         <p>
@@ -44,7 +44,7 @@ export default async function PrivacyPage() {
         <p>
           You have the right to access, rectification, erasure, restriction and data
           portability, and to lodge a complaint with a supervisory authority. Contact:
-          g.alfter@inexterior-design.de.
+          support@hotty-bbq.com.
         </p>
       </div>
     );
@@ -55,7 +55,7 @@ export default async function PrivacyPage() {
       <h1 className="text-2xl font-bold text-white">Datenschutzerklärung</h1>
       <p className="text-sm text-slate-500">
         Verantwortlicher: GHDT GmbH, Am Lindenbaum 9, 53639 Königswinter,
-        g.alfter@inexterior-design.de
+        support@hotty-bbq.com
       </p>
       <h2 className="text-lg font-semibold text-white">Hosting</h2>
       <p>
@@ -86,7 +86,7 @@ export default async function PrivacyPage() {
       <p>
         Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung
         und Datenübertragbarkeit sowie ein Beschwerderecht bei einer Aufsichtsbehörde.
-        Kontakt: g.alfter@inexterior-design.de.
+        Kontakt: support@hotty-bbq.com.
       </p>
     </div>
   );

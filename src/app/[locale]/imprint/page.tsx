@@ -23,11 +23,30 @@ export default async function ImprintPage() {
         Deutschland
       </p>
       <p>
-        {de ? "Vertreten durch: " : "Represented by: "}[GESCHÄFTSFÜHRER]
+        {de ? "Vertreten durch: " : "Represented by: "}Gerrit Jens Alfter
         <br />
-        {de ? "Registergericht: " : "Register court: "}[AMTSGERICHT], HRB [NUMMER]
+        {de ? "Registergericht: " : "Register court: "}Amtsgericht Siegburg, HRB 18249
+        <br />
+        {de
+          ? "Umsatzsteuer-ID gemäß § 27a UStG: "
+          : "VAT ID pursuant to Sect. 27a German VAT Act: "}
+        DE368591803
       </p>
-      <p>{de ? "Kontakt" : "Contact"}: g.alfter@inexterior-design.de</p>
+      <p>{de ? "Kontakt" : "Contact"}: support@hotty-bbq.com</p>
+      <p className="text-sm">
+        {de
+          ? "Alternative Streitbeilegung: Die Europäische Kommission stellt eine Plattform für die außergerichtliche Online-Streitbeilegung (OS-Plattform) bereit, aufrufbar unter "
+          : "Alternative dispute resolution: The European Commission provides a platform for online dispute resolution (ODR), available at "}
+        <a
+          href="https://ec.europa.eu/odr"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sky-400 hover:underline"
+        >
+          https://ec.europa.eu/odr
+        </a>
+        .
+      </p>
       <p className="text-sm text-slate-500">
         {de
           ? "Verantwortlich für den Inhalt: siehe oben. Datenquellen: Launch Library 2 (The Space Devs), Spaceflight News API, CelesTrak. Alle Angaben ohne Gewähr."
