@@ -60,14 +60,21 @@ der Zeitpunkt des letzten erfolgreichen Syncs steht im Footer der App.
 
 Migrationen werden beim Start automatisch angewendet (`src/db/index.ts`).
 
-## Später auf einen Server umziehen
+## Workflow: Entwickeln → Committen → Deployen
 
-```bash
-docker compose up -d --build
-```
+Die Seite läuft produktiv auf **https://launchpad.earth** (Hetzner, `/opt/launchpad`).
 
-Die Datenbank liegt im Volume `raumfahrt-data`. Bestehende lokale Daten übernehmen:
-`data/raumfahrt.db` in das Volume kopieren.
+1. Lokal entwickeln (`npm run dev`) und testen — die lokale DB ist unabhängig vom Server
+2. Änderungen committen (`git add -A && git commit`)
+3. **`npm run deploy`** — prüft Typen, lädt hoch, macht ein DB-Backup auf dem
+   Server (letzte 5 werden aufbewahrt), baut den Container neu und macht einen
+   Smoke-Test. Bricht bei Fehlern ab.
+
+Die Produktions-Datenbank liegt im Docker-Volume und wird von Deployments nie
+angefasst; Schema-Migrationen laufen beim Containerstart automatisch.
+
+Nützlich auf dem Server (`ssh root@159.69.45.154`, in `/opt/launchpad`):
+`docker compose logs -f launchpad` · `docker compose ps` · `docker compose restart`
 
 ## Technik
 
