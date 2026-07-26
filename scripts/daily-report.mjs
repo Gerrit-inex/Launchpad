@@ -60,6 +60,19 @@ try {
   out.push(`\n### Top-Seiten (24h)\n${fmt(await metrics("url"))}`);
   out.push(`\n### Referrer (24h)\n${fmt(await metrics("referrer", 6))}`);
   out.push(`\n### Länder (24h)\n${fmt(await metrics("country", 6))}`);
+
+  // Bot-Indikatoren: Verweildauer, Absprungrate, Browser-/Gerätemix.
+  // Hinweis: Umami trackt per JavaScript — klassische Crawler (führen kein JS
+  // aus) tauchen hier gar nicht erst auf. Diese Zahlen zeigen also nur
+  // JS-fähige Bots; echter Bot-Traffic auf Serverebene liegt höher.
+  const visits = val(stats.visits);
+  const bounceRate = visits > 0 ? Math.round((val(stats.bounces) / visits) * 100) : 0;
+  const avgSec = visits > 0 ? Math.round(val(stats.totaltime) / visits) : 0;
+  out.push(`\n### Bot-Indikatoren (24h)
+- Absprungrate: ${bounceRate} % · Ø Besuchsdauer: ${avgSec} s
+- Browser:\n${fmt(await metrics("browser", 6))}
+- Geräte:\n${fmt(await metrics("device", 4))}
+- Betriebssysteme:\n${fmt(await metrics("os", 5))}`);
 } catch (e) {
   out.push(`\n## Besucher\n- Umami-Abruf fehlgeschlagen: ${e.message}`);
 }
